@@ -15,7 +15,7 @@ export default function Page() {
       {demos.map((section) => {
         return (
           <div key={section.name} className="flex flex-col gap-3">
-            <div className="font-mono text-xs font-semibold tracking-wider text-gray-700 uppercase">
+            <div className="font-mono text-xs font-semibold tracking-wider bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent uppercase">
               {section.name}
             </div>
 
@@ -25,9 +25,9 @@ export default function Page() {
                   <Link
                     href={`/${item.slug}`}
                     key={item.name}
-                    className="group flex flex-col gap-1 rounded-lg bg-gray-900 px-5 py-3 hover:bg-gray-800"
+                    className="group flex flex-col gap-1 rounded-lg bg-gray-900/50 backdrop-blur-sm px-5 py-3 hover:bg-gray-800/70 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 ease-out border border-gray-800/50 hover:border-blue-500/50"
                   >
-                    <div className="flex items-center justify-between font-medium text-gray-200 group-hover:text-gray-50">
+                    <div className="flex items-center justify-between font-medium text-gray-200 group-hover:bg-gradient-to-r group-hover:from-blue-300 group-hover:to-purple-300 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
                       {item.name} <LinkStatus />
                     </div>
 

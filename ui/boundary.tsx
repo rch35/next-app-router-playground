@@ -28,15 +28,15 @@ export const Boundary = ({
 }) => {
   return (
     <div
-      className={clsx('relative border', {
+      className={clsx('relative border transition-all duration-300', {
         'border-dashed': kind === 'dashed',
         'border-gray-800': color === 'gray',
         'border-pink-800': color === 'pink',
-        'border-blue-800': color === 'blue',
-        'border-cyan-800': color === 'cyan',
-        'border-violet-800': color === 'violet',
-        'border-orange-900': color === 'orange',
-        'border-red-900': color === 'red',
+        'border-blue-800 shadow-lg shadow-blue-500/10': color === 'blue',
+        'border-cyan-800 shadow-lg shadow-cyan-500/10': color === 'cyan',
+        'border-violet-800 shadow-lg shadow-violet-500/10': color === 'violet',
+        'border-orange-900 shadow-lg shadow-orange-500/10': color === 'orange',
+        'border-red-900 shadow-lg shadow-red-500/10': color === 'red',
         'animate-[rerender_1s_ease-in-out_1] text-blue-600': animateRerendering,
         'animate-pulse': pulse,
       })}

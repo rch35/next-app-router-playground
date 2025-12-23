@@ -3,6 +3,7 @@ import '#/styles/globals.css';
 import db from '#/lib/db';
 import Byline from '#/ui/byline';
 import { GlobalNav } from '#/ui/global-nav';
+import { AnimatedBackground } from '#/ui/animated-background';
 import { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
@@ -36,9 +37,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="[color-scheme:dark]">
       <body
-        className={`overflow-y-scroll bg-gray-950 font-sans ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`overflow-y-scroll bg-gradient-to-br from-gray-950 via-blue-950 to-gray-950 animate-gradient font-sans ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="fixed top-0 z-10 flex w-full flex-col border-b border-gray-800 bg-black lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800">
+        <AnimatedBackground />
+        <div className="fixed top-0 z-10 flex w-full flex-col border-b border-gray-800/50 bg-black/80 backdrop-blur-xl lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800/50 shadow-2xl shadow-blue-500/10">
           <GlobalNav items={demos} />
         </div>
 

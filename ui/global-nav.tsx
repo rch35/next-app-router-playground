@@ -21,11 +21,11 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
           className="group flex w-full items-center gap-x-2.5"
           onClick={close}
         >
-          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-gray-700">
+          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-blue-500 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-blue-500/50 animate-float">
             <NextLogoDark />
           </div>
 
-          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white">
+          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white transition-colors duration-300">
             Playground
           </h3>
         </Link>
@@ -108,10 +108,10 @@ function NavItem({
       onClick={close}
       href={`/${item.slug}`}
       className={clsx(
-        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300',
+        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300 transition-all duration-200 hover:translate-x-1',
         {
-          'text-gray-400 hover:bg-gray-800': !isActive,
-          'text-white': isActive,
+          'text-gray-400 hover:bg-gray-800/50': !isActive,
+          'text-white bg-blue-600/20 border-l-2 border-blue-500 shadow-lg shadow-blue-500/20': isActive,
         },
       )}
     >

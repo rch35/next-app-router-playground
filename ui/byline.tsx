@@ -5,7 +5,7 @@ export default function Byline() {
     <Boundary kind="solid" animateRerendering={false}>
       <div className="flex gap-4 text-sm font-medium text-gray-600">
         <a
-          className="transition-colors hover:text-gray-200"
+          className="transition-all duration-300 hover:text-gray-200 hover:scale-110 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text hover:text-transparent"
           href="https://github.com/vercel/next-app-router-playground"
           target="_blank"
           rel="noreferrer"
@@ -14,7 +14,7 @@ export default function Byline() {
         </a>
         <span className="text-gray-800">/</span>
         <a
-          className="transition-colors hover:text-gray-200"
+          className="transition-all duration-300 hover:text-gray-200 hover:scale-110 hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text hover:text-transparent"
           href="https://nextjs.org/docs"
           target="_blank"
           rel="noreferrer"
@@ -23,7 +23,7 @@ export default function Byline() {
         </a>
         <span className="text-gray-800">/</span>
         <a
-          className="flex items-center gap-2 transition-colors hover:text-gray-200"
+          className="flex items-center gap-2 transition-all duration-300 hover:text-gray-200 hover:scale-110"
           href="https://vercel.com/templates/next.js/app-directory"
           target="_blank"
           rel="noreferrer"
