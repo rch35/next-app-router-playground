@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import React from 'react';
 
 type Color = 'gray' | 'pink' | 'blue' | 'violet' | 'cyan' | 'orange' | 'red';
-type Border = 'dashed' | 'solid';
+type Border = 'dashed' | 'solid' | 'gradient';
 type Size = 'small' | 'medium';
 
 export const Boundary = ({
@@ -15,6 +15,7 @@ export const Boundary = ({
   corners,
   className,
   pulse = false,
+  glow = false,
 }: {
   children: React.ReactNode;
   label?: string | string[];
@@ -25,22 +26,42 @@ export const Boundary = ({
   corners?: boolean;
   className?: string;
   pulse?: boolean;
+  glow?: boolean;
 }) => {
+  const isGradient = kind === 'gradient';
+  
   return (
     <div
-      className={clsx('relative border', {
+      className={clsx('relative rounded-xl overflow-hidden', {
+        'border': !isGradient,
+        'gradient-border': isGradient,
         'border-dashed': kind === 'dashed',
-        'border-gray-800': color === 'gray',
-        'border-pink-800': color === 'pink',
-        'border-blue-800': color === 'blue',
-        'border-cyan-800': color === 'cyan',
-        'border-violet-800': color === 'violet',
-        'border-orange-900': color === 'orange',
-        'border-red-900': color === 'red',
+        'border-gray-800': color === 'gray' && !isGradient,
+        'border-pink-800': color === 'pink' && !isGradient,
+        'border-blue-800': color === 'blue' && !isGradient,
+        'border-cyan-800': color === 'cyan' && !isGradient,
+        'border-violet-800/50': color === 'violet' && !isGradient,
+        'border-orange-900': color === 'orange' && !isGradient,
+        'border-red-900': color === 'red' && !isGradient,
         'animate-[rerender_1s_ease-in-out_1] text-blue-600': animateRerendering,
         'animate-pulse': pulse,
       })}
     >
+      {/* Glow effect */}
+      {glow && (
+        <div className={clsx(
+          'absolute -inset-1 rounded-xl opacity-30 blur-xl -z-10',
+          {
+            'bg-gray-500': color === 'gray',
+            'bg-pink-500': color === 'pink',
+            'bg-blue-500': color === 'blue',
+            'bg-cyan-500': color === 'cyan',
+            'bg-violet-500': color === 'violet',
+            'bg-orange-500': color === 'orange',
+            'bg-red-500': color === 'red',
+          }
+        )} />
+      )}
       {corners && (
         <>
           <svg
@@ -101,15 +122,15 @@ const Label = ({
   return (
     <div
       className={clsx(
-        'px-1.5 font-mono leading-4 font-medium tracking-widest uppercase ring-6 ring-gray-950',
+        'px-2 py-0.5 font-mono text-[10px] leading-4 font-semibold tracking-widest uppercase rounded-full ring-4 ring-gray-950',
         {
-          'bg-gray-800 text-gray-500': color === 'gray',
-          'bg-pink-600 text-pink-200': color === 'pink',
-          'bg-blue-600 text-blue-200': color === 'blue',
-          'bg-cyan-500 text-cyan-100': color === 'cyan',
-          'bg-violet-700 text-violet-200': color === 'violet',
-          'bg-orange-500 text-orange-200': color === 'orange',
-          'bg-red-800 text-red-300': color === 'red',
+          'bg-gray-800 text-gray-400': color === 'gray',
+          'bg-gradient-to-r from-pink-600 to-rose-600 text-pink-100': color === 'pink',
+          'bg-gradient-to-r from-blue-600 to-indigo-600 text-blue-100': color === 'blue',
+          'bg-gradient-to-r from-cyan-500 to-teal-500 text-cyan-100': color === 'cyan',
+          'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-violet-100': color === 'violet',
+          'bg-gradient-to-r from-orange-500 to-amber-500 text-orange-100': color === 'orange',
+          'bg-gradient-to-r from-red-600 to-rose-600 text-red-100': color === 'red',
           'animate-[highlight_1s_ease-in-out_1]': animateRerendering,
         },
       )}

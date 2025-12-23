@@ -2,33 +2,33 @@ import { Boundary } from '#/ui/boundary';
 
 export default function Byline() {
   return (
-    <Boundary kind="solid" animateRerendering={false}>
-      <div className="flex gap-4 text-sm font-medium text-gray-600">
+    <Boundary kind="solid" animateRerendering={false} color="gray">
+      <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-500">
         <a
-          className="transition-colors hover:text-gray-200"
+          className="group flex items-center gap-2 transition-all duration-300 hover:text-violet-400"
           href="https://github.com/vercel/next-app-router-playground"
           target="_blank"
           rel="noreferrer"
         >
-          Source code
+          <span className="group-hover:translate-x-0.5 transition-transform">Source code</span>
         </a>
-        <span className="text-gray-800">/</span>
+        <span className="text-gray-700">•</span>
         <a
-          className="transition-colors hover:text-gray-200"
+          className="group flex items-center gap-2 transition-all duration-300 hover:text-cyan-400"
           href="https://nextjs.org/docs"
           target="_blank"
           rel="noreferrer"
         >
-          Docs
+          <span className="group-hover:translate-x-0.5 transition-transform">Docs</span>
         </a>
-        <span className="text-gray-800">/</span>
+        <span className="text-gray-700">•</span>
         <a
-          className="flex items-center gap-2 transition-colors hover:text-gray-200"
+          className="group flex items-center gap-2 transition-all duration-300 hover:text-fuchsia-400"
           href="https://vercel.com/templates/next.js/app-directory"
           target="_blank"
           rel="noreferrer"
         >
-          Deploy on
+          <span className="group-hover:translate-x-0.5 transition-transform">Deploy on</span>
           <svg
             aria-label="Vercel logotype"
             role="img"

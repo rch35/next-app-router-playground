@@ -15,39 +15,48 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
 
   return (
     <>
+      {/* Gradient accent line at top */}
+      <div className="h-1 w-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500" />
+      
       <div className="flex h-14 items-center px-4 py-4 lg:h-auto">
         <Link
           href="/"
-          className="group flex w-full items-center gap-x-2.5"
+          className="group flex w-full items-center gap-x-3"
           onClick={close}
         >
-          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-gray-700">
+          <div className="relative size-10 rounded-full border-2 border-gray-800 group-hover:border-violet-500/50 transition-colors duration-300 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 to-fuchsia-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <NextLogoDark />
           </div>
 
-          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white">
-            Playground
-          </h3>
+          <div className="flex flex-col">
+            <h3 className="text-lg font-semibold text-gray-100 group-hover:text-white transition-colors">
+              Playground
+            </h3>
+            <span className="text-[10px] font-mono text-gray-600 group-hover:text-violet-400 transition-colors">
+              Next.js App Router
+            </span>
+          </div>
         </Link>
       </div>
       <button
         type="button"
-        className="group absolute top-0 right-0 flex h-14 items-center gap-x-2 px-4 lg:hidden"
+        className="group absolute top-1 right-0 flex h-14 items-center gap-x-2 px-4 lg:hidden"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <div className="font-medium text-gray-100 group-hover:text-gray-400">
+        <div className="font-medium text-gray-100 group-hover:text-violet-400 transition-colors">
           Menu
         </div>
         {isOpen ? (
-          <XMarkIcon className="block w-6 text-gray-400" />
+          <XMarkIcon className="block w-6 text-violet-400" />
         ) : (
-          <Bars3Icon className="block w-6 text-gray-400" />
+          <Bars3Icon className="block w-6 text-gray-400 group-hover:text-violet-400 transition-colors" />
         )}
       </button>
 
       <div
         className={clsx('overflow-y-auto lg:static lg:block', {
-          'fixed inset-x-0 top-14 bottom-0 mt-px bg-black': isOpen,
+          'fixed inset-x-0 top-14 bottom-0 mt-px bg-black/95 backdrop-blur-sm': isOpen,
           hidden: !isOpen,
         })}
       >
@@ -55,15 +64,15 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
           {items.map((section) => {
             return (
               <div key={section.name}>
-                <div className="mb-2 px-3 font-mono text-xs font-semibold tracking-wide text-gray-600 uppercase">
-                  <div>{section.name}</div>
+                <div className="mb-3 px-3 flex items-center gap-2">
+                  <div className="w-1 h-4 rounded-full bg-gradient-to-b from-violet-500 to-fuchsia-500" />
+                  <div className="font-mono text-[10px] font-semibold tracking-wider text-gray-500 uppercase">
+                    {section.name}
+                  </div>
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-0.5">
                   {section.items.map((item) => (
-                    // `useSelectedLayoutSegment` suspends, so we place
-                    // a Suspense boundary as deep as possible to allow
-                    // the route's fallback shell to include these elements
                     <Suspense
                       key={item.slug}
                       fallback={<NavItem item={item} close={close} />}
@@ -108,14 +117,19 @@ function NavItem({
       onClick={close}
       href={`/${item.slug}`}
       className={clsx(
-        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300',
+        'group relative flex justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200',
         {
-          'text-gray-400 hover:bg-gray-800': !isActive,
-          'text-white': isActive,
+          'text-gray-400 hover:text-gray-200 hover:bg-gray-800/50': !isActive,
+          'text-white bg-gradient-to-r from-violet-600/20 to-fuchsia-600/10 nav-active-indicator': isActive,
         },
       )}
     >
-      {item.nav_title || item.name}
+      <span className={clsx(
+        'transition-transform duration-200',
+        { 'group-hover:translate-x-1': !isActive }
+      )}>
+        {item.nav_title || item.name}
+      </span>
       <LinkStatus />
     </Link>
   );
