@@ -36,13 +36,23 @@ export default function RootLayout({
   return (
     <html lang="en" className="[color-scheme:dark]">
       <body
-        className={`overflow-y-scroll bg-gray-950 font-sans ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`relative overflow-y-scroll bg-gray-950 font-sans ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="fixed top-0 z-10 flex w-full flex-col border-b border-gray-800 bg-black lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800">
+        {/* Animated background gradients */}
+        <div className="pointer-events-none fixed inset-0 overflow-hidden">
+          <div className="absolute -top-1/2 -left-1/2 size-full animate-float-slow rounded-full bg-blue-500/5 blur-3xl" />
+          <div className="absolute -bottom-1/2 -right-1/2 size-full animate-float-slower rounded-full bg-purple-500/5 blur-3xl" />
+          <div className="absolute top-1/4 left-1/3 size-96 animate-float rounded-full bg-pink-500/5 blur-3xl" />
+        </div>
+
+        {/* Grid pattern overlay */}
+        <div className="pointer-events-none fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
+
+        <div className="relative z-10 fixed top-0 flex w-full flex-col border-b border-gray-800 bg-black/80 backdrop-blur-xl lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800">
           <GlobalNav items={demos} />
         </div>
 
-        <div className="lg:pl-72">
+        <div className="relative z-0 lg:pl-72">
           <div className="mx-auto mt-12 mb-24 max-w-4xl -space-y-[1px] lg:px-8 lg:py-8">
             {children}
 

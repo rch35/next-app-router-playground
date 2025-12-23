@@ -21,11 +21,12 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
           className="group flex w-full items-center gap-x-2.5"
           onClick={close}
         >
-          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-gray-700">
+          <div className="relative size-9 rounded-full border-2 border-gray-800 transition-all duration-300 group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-blue-500/50 group-hover:scale-110">
             <NextLogoDark />
+            <div className="absolute inset-0 rounded-full bg-blue-500/0 transition-all duration-300 group-hover:bg-blue-500/10" />
           </div>
 
-          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white">
+          <h3 className="bg-gradient-to-r from-gray-200 to-gray-400 bg-clip-text text-lg font-medium text-transparent transition-all duration-300 group-hover:from-white group-hover:to-blue-200">
             Playground
           </h3>
         </Link>
@@ -108,14 +109,27 @@ function NavItem({
       onClick={close}
       href={`/${item.slug}`}
       className={clsx(
-        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300',
+        'group relative flex justify-between overflow-hidden rounded-md px-3 py-2 text-sm font-medium transition-all duration-300',
         {
-          'text-gray-400 hover:bg-gray-800': !isActive,
-          'text-white': isActive,
+          'text-gray-400 hover:bg-gray-800 hover:text-gray-300 hover:pl-4': !isActive,
+          'bg-gradient-to-r from-blue-500/10 to-purple-500/10 text-white shadow-lg shadow-blue-500/10': isActive,
         },
       )}
     >
-      {item.nav_title || item.name}
+      {/* Active indicator */}
+      {isActive && (
+        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-purple-500 animate-pulse" />
+      )}
+      
+      {/* Hover effect */}
+      <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-500 group-hover:translate-x-full" />
+      
+      <span className="relative z-10 flex items-center gap-2">
+        {!isActive && (
+          <span className="inline-block size-1 rounded-full bg-gray-600 opacity-0 transition-all duration-300 group-hover:bg-blue-500 group-hover:opacity-100" />
+        )}
+        {item.nav_title || item.name}
+      </span>
       <LinkStatus />
     </Link>
   );

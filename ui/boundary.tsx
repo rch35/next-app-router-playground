@@ -28,15 +28,15 @@ export const Boundary = ({
 }) => {
   return (
     <div
-      className={clsx('relative border', {
+      className={clsx('relative overflow-hidden border backdrop-blur-sm transition-all duration-300', {
         'border-dashed': kind === 'dashed',
-        'border-gray-800': color === 'gray',
-        'border-pink-800': color === 'pink',
-        'border-blue-800': color === 'blue',
-        'border-cyan-800': color === 'cyan',
-        'border-violet-800': color === 'violet',
-        'border-orange-900': color === 'orange',
-        'border-red-900': color === 'red',
+        'border-gray-800 bg-gray-950/50': color === 'gray',
+        'border-pink-800 bg-pink-950/30': color === 'pink',
+        'border-blue-800 bg-blue-950/30': color === 'blue',
+        'border-cyan-800 bg-cyan-950/30': color === 'cyan',
+        'border-violet-800 bg-violet-950/30': color === 'violet',
+        'border-orange-900 bg-orange-950/30': color === 'orange',
+        'border-red-900 bg-red-950/30': color === 'red',
         'animate-[rerender_1s_ease-in-out_1] text-blue-600': animateRerendering,
         'animate-pulse': pulse,
       })}

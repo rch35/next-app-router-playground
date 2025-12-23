@@ -5,30 +5,39 @@ export default function Byline() {
     <Boundary kind="solid" animateRerendering={false}>
       <div className="flex gap-4 text-sm font-medium text-gray-600">
         <a
-          className="transition-colors hover:text-gray-200"
+          className="group relative transition-colors hover:text-gray-200"
           href="https://github.com/vercel/next-app-router-playground"
           target="_blank"
           rel="noreferrer"
         >
-          Source code
+          <span className="relative">
+            Source code
+            <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full" />
+          </span>
         </a>
         <span className="text-gray-800">/</span>
         <a
-          className="transition-colors hover:text-gray-200"
+          className="group relative transition-colors hover:text-gray-200"
           href="https://nextjs.org/docs"
           target="_blank"
           rel="noreferrer"
         >
-          Docs
+          <span className="relative">
+            Docs
+            <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full" />
+          </span>
         </a>
         <span className="text-gray-800">/</span>
         <a
-          className="flex items-center gap-2 transition-colors hover:text-gray-200"
+          className="group relative flex items-center gap-2 transition-colors hover:text-gray-200"
           href="https://vercel.com/templates/next.js/app-directory"
           target="_blank"
           rel="noreferrer"
         >
-          Deploy on
+          <span className="relative">
+            Deploy on
+            <span className="absolute bottom-0 left-0 h-[1px] w-0 bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full" />
+          </span>
           <svg
             aria-label="Vercel logotype"
             role="img"
