@@ -38,7 +38,7 @@ export default function RootLayout({
       <body
         className={`overflow-y-scroll bg-gray-950 font-sans ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="fixed top-0 z-10 flex w-full flex-col border-b border-gray-800 bg-black lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800">
+        <div className="fixed top-0 z-10 flex w-full flex-col border-b border-gray-800 bg-gradient-to-b from-black to-gray-950 backdrop-blur-sm lg:bottom-0 lg:z-auto lg:w-72 lg:border-r lg:border-b-0 lg:border-gray-800 lg:bg-gradient-to-r">
           <GlobalNav items={demos} />
         </div>
 

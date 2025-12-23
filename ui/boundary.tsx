@@ -28,7 +28,7 @@ export const Boundary = ({
 }) => {
   return (
     <div
-      className={clsx('relative border', {
+      className={clsx('relative border transition-all duration-300', {
         'border-dashed': kind === 'dashed',
         'border-gray-800': color === 'gray',
         'border-pink-800': color === 'pink',

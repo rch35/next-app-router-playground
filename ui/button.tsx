@@ -9,11 +9,11 @@ export default function Button({
   return (
     <button
       className={clsx(
-        'rounded-md px-3 py-1 text-sm font-semibold hover:cursor-pointer',
+        'rounded-md px-3 py-1 text-sm font-semibold hover:cursor-pointer transition-all duration-200 active:scale-95',
         {
-          'bg-gray-700 text-gray-100 hover:bg-gray-500 hover:text-white':
+          'bg-gradient-to-r from-gray-700 to-gray-800 text-gray-100 hover:from-gray-600 hover:to-gray-700 hover:shadow-lg hover:shadow-gray-500/20 hover:text-white':
             kind === 'default',
-          'bg-red-700 text-red-50 hover:bg-red-600 hover:text-white':
+          'bg-gradient-to-r from-red-700 to-red-800 text-red-50 hover:from-red-600 hover:to-red-700 hover:shadow-lg hover:shadow-red-500/30 hover:text-white':
             kind === 'error',
         },
       )}

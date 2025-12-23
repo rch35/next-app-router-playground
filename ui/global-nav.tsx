@@ -21,27 +21,28 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
           className="group flex w-full items-center gap-x-2.5"
           onClick={close}
         >
-          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-gray-700">
+          <div className="relative size-9 overflow-hidden rounded-full border-2 border-gray-800 transition-all duration-300 group-hover:border-blue-500/50 group-hover:shadow-lg group-hover:shadow-blue-500/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-violet-500/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <NextLogoDark />
           </div>
 
-          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white">
+          <h3 className="bg-gradient-to-r from-gray-200 to-gray-300 bg-clip-text text-lg font-medium text-transparent transition-all duration-300 group-hover:from-white group-hover:to-blue-100">
             Playground
           </h3>
         </Link>
       </div>
       <button
         type="button"
-        className="group absolute top-0 right-0 flex h-14 items-center gap-x-2 px-4 lg:hidden"
+        className="group absolute top-0 right-0 flex h-14 items-center gap-x-2 px-4 transition-all duration-200 lg:hidden"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <div className="font-medium text-gray-100 group-hover:text-gray-400">
+        <div className="font-medium text-gray-100 transition-colors duration-200 group-hover:text-blue-300">
           Menu
         </div>
         {isOpen ? (
-          <XMarkIcon className="block w-6 text-gray-400" />
+          <XMarkIcon className="block w-6 text-gray-400 transition-all duration-300 group-hover:rotate-90 group-hover:text-red-400" />
         ) : (
-          <Bars3Icon className="block w-6 text-gray-400" />
+          <Bars3Icon className="block w-6 text-gray-400 transition-all duration-200 group-hover:scale-110 group-hover:text-blue-400" />
         )}
       </button>
 
@@ -108,15 +109,18 @@ function NavItem({
       onClick={close}
       href={`/${item.slug}`}
       className={clsx(
-        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300',
+        'group relative flex justify-between overflow-hidden rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:text-gray-300',
         {
-          'text-gray-400 hover:bg-gray-800': !isActive,
-          'text-white': isActive,
+          'text-gray-400 hover:bg-gradient-to-r hover:from-gray-800 hover:to-gray-850 hover:shadow-md': !isActive,
+          'bg-gradient-to-r from-blue-600/20 to-violet-600/20 text-white shadow-lg shadow-blue-500/10': isActive,
         },
       )}
     >
-      {item.nav_title || item.name}
-      <LinkStatus />
+      <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5">{item.nav_title || item.name}</span>
+      <span className="relative z-10"><LinkStatus /></span>
+      {!isActive && (
+        <div className="absolute inset-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-blue-500/10 to-transparent transition-transform duration-300 group-hover:translate-x-[100%]" />
+      )}
     </Link>
   );
 }
