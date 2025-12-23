@@ -28,15 +28,15 @@ export const Boundary = ({
 }) => {
   return (
     <div
-      className={clsx('relative border', {
+      className={clsx('relative border backdrop-blur-sm', {
         'border-dashed': kind === 'dashed',
-        'border-gray-800': color === 'gray',
-        'border-pink-800': color === 'pink',
-        'border-blue-800': color === 'blue',
-        'border-cyan-800': color === 'cyan',
-        'border-violet-800': color === 'violet',
-        'border-orange-900': color === 'orange',
-        'border-red-900': color === 'red',
+        'border-gray-800 bg-gray-950/50': color === 'gray',
+        'border-pink-800 bg-pink-950/30': color === 'pink',
+        'border-blue-800 bg-blue-950/30': color === 'blue',
+        'border-cyan-800 bg-cyan-950/30': color === 'cyan',
+        'border-violet-800 bg-violet-950/30': color === 'violet',
+        'border-orange-900 bg-orange-950/30': color === 'orange',
+        'border-red-900 bg-red-950/30': color === 'red',
         'animate-[rerender_1s_ease-in-out_1] text-blue-600': animateRerendering,
         'animate-pulse': pulse,
       })}
@@ -101,15 +101,15 @@ const Label = ({
   return (
     <div
       className={clsx(
-        'px-1.5 font-mono leading-4 font-medium tracking-widest uppercase ring-6 ring-gray-950',
+        'px-1.5 font-mono leading-4 font-medium tracking-widest uppercase ring-6 ring-gray-950 shadow-lg transition-all duration-300',
         {
-          'bg-gray-800 text-gray-500': color === 'gray',
-          'bg-pink-600 text-pink-200': color === 'pink',
-          'bg-blue-600 text-blue-200': color === 'blue',
-          'bg-cyan-500 text-cyan-100': color === 'cyan',
-          'bg-violet-700 text-violet-200': color === 'violet',
-          'bg-orange-500 text-orange-200': color === 'orange',
-          'bg-red-800 text-red-300': color === 'red',
+          'bg-gray-800 text-gray-500 hover:bg-gray-700 hover:text-gray-400': color === 'gray',
+          'bg-gradient-to-r from-pink-600 to-pink-700 text-pink-200 hover:from-pink-500 hover:to-pink-600': color === 'pink',
+          'bg-gradient-to-r from-blue-600 to-blue-700 text-blue-200 hover:from-blue-500 hover:to-blue-600': color === 'blue',
+          'bg-gradient-to-r from-cyan-500 to-cyan-600 text-cyan-100 hover:from-cyan-400 hover:to-cyan-500': color === 'cyan',
+          'bg-gradient-to-r from-violet-700 to-violet-800 text-violet-200 hover:from-violet-600 hover:to-violet-700': color === 'violet',
+          'bg-gradient-to-r from-orange-500 to-orange-600 text-orange-200 hover:from-orange-400 hover:to-orange-500': color === 'orange',
+          'bg-gradient-to-r from-red-800 to-red-900 text-red-300 hover:from-red-700 hover:to-red-800': color === 'red',
           'animate-[highlight_1s_ease-in-out_1]': animateRerendering,
         },
       )}

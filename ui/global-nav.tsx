@@ -21,11 +21,12 @@ export function GlobalNav({ items }: { items: DemoCategory[] }) {
           className="group flex w-full items-center gap-x-2.5"
           onClick={close}
         >
-          <div className="size-9 rounded-full border-2 border-gray-800 group-hover:border-gray-700">
+          <div className="relative size-9 rounded-full border-2 border-gray-800 transition-all duration-300 group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-blue-500/50 group-hover:scale-110">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             <NextLogoDark />
           </div>
 
-          <h3 className="text-lg font-medium text-gray-200 group-hover:text-white">
+          <h3 className="text-lg font-medium text-gray-200 transition-all duration-300 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 group-hover:bg-clip-text">
             Playground
           </h3>
         </Link>
@@ -108,15 +109,25 @@ function NavItem({
       onClick={close}
       href={`/${item.slug}`}
       className={clsx(
-        'flex justify-between rounded-md px-3 py-2 text-sm font-medium hover:text-gray-300',
+        'group relative flex justify-between overflow-hidden rounded-md px-3 py-2 text-sm font-medium transition-all duration-300',
         {
-          'text-gray-400 hover:bg-gray-800': !isActive,
-          'text-white': isActive,
+          'text-gray-400 hover:bg-gray-800 hover:text-gray-300 hover:scale-[1.02] hover:shadow-md hover:shadow-blue-500/10': !isActive,
+          'bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 shadow-lg shadow-blue-500/20': isActive,
         },
       )}
     >
-      {item.nav_title || item.name}
-      <LinkStatus />
+      {/* Active indicator */}
+      {isActive && (
+        <div className="absolute inset-0 border-l-2 border-blue-500 animate-border-glow"></div>
+      )}
+      
+      {/* Hover gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 to-purple-600/0 opacity-0 transition-opacity duration-300 group-hover:opacity-10"></div>
+      
+      <span className="relative z-10">{item.nav_title || item.name}</span>
+      <span className="relative z-10">
+        <LinkStatus />
+      </span>
     </Link>
   );
 }
